@@ -4,11 +4,14 @@
  * Runs the old inline if/else from index.js and the new classifier over every
  * episode in a local feed copy and reports how they differ.
  *
- *   node compareClassifiers.js ../../testing.xml
+ *   node tools/compareClassifiers.js ../testing.xml
+ *
+ * It lives outside functions/ so it is neither linted by the predeploy hook nor
+ * bundled into the deployed function.
  */
 "use strict";
 const fs = require("fs");
-const {classifyEpisode} = require("./showClassifier");
+const {classifyEpisode} = require("../functions/showClassifier");
 
 /** The classification that shipped, lifted verbatim from index.js. */
 function oldClassify(fileNameRaw, title) {
@@ -32,7 +35,7 @@ function oldClassify(fileNameRaw, title) {
   return "alarmSaDaskomIMladjom";
 }
 
-const path = process.argv[2] || "../../testing.xml";
+const path = process.argv[2] || "../testing.xml";
 const raw = fs.readFileSync(path, "utf8");
 const items = raw.match(/<item>[\s\S]*?<\/item>/g) || [];
 
