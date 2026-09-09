@@ -9,10 +9,12 @@
 
 const functions = require("firebase-functions");
 const Parser = require("rss-parser");
+const {classifyEpisode} = require("./showClassifier");
 const parser = new Parser();
 
 // RSS feed URL
 const RSS_FEED_URL = "https://podcast.daskoimladja.com/feed.xml";
+const LIVESTREAM_URL = "https://stream.daskoimladja.com/proxy/daskomladja/stream";
 
 // Cloud Function to fetch and paginate podcasts with Show filtering
 exports.getPodcasts = functions.https.onRequest(async (req, res) => {
@@ -38,47 +40,10 @@ exports.getPodcasts = functions.https.onRequest(async (req, res) => {
         const title = item.title || "";
         const fileName = podcastUrl ? podcastUrl.split("/").pop().toLowerCase() : "";
 
-        let showType = "Unknown";
-        let withMusic = true;
-
-        // Logic to set showType and withMusic based on fileName and title
-        if (fileName.endsWith("bm.mp3")) {
-          showType = "alarmSaDaskomIMladjom";
-          withMusic = false;
-        } else if (fileName.toLowerCase().includes("-ljp") || fileName.toLowerCase().includes("2020-09-17-125_64") ||
-          fileName.toLowerCase().includes("2020-09-17-124_64")) {
-          showType = "ljudiIzPodzemlja";
-          withMusic = false;
-        } else if (fileName.toLowerCase().includes("-nio")) {
-          showType = "naIviciOfsajda";
-          withMusic = false;
-        } else if (fileName.toLowerCase().includes("rastrojavanje")) {
-          showType = "rastrojavanje";
-          withMusic = false;
-        } else if (fileName.toLowerCase().includes("večernja_škola") || fileName.toLowerCase().includes("vecernja_skola")) {
-          showType = "vecernjaSkolaRokenrola";
-          withMusic = false;
-        } else if (fileName.toLowerCase().includes("sportski_pozdrav") || title.toLowerCase().includes("sportski pozdrav")) {
-          showType = "sportskiPozdrav";
-          withMusic = false;
-        } else if (fileName.toLowerCase().startsWith("tople_ljucke_price") ||
-        fileName.toLowerCase().includes("tople_ljucke_price")) {
-          showType = "topleLjuckePrice";
-          withMusic = false;
-        } else if (fileName.toLowerCase().startsWith("msdss")) {
-          showType = "mozemoSamoDaSeSlikamo";
-          withMusic = false;
-        } else if (fileName.toLowerCase().startsWith("pup") || title.includes("PUP")) {
-          showType = "punaUstaPoezije";
-          withMusic = false;
-        } else if (fileName.toLowerCase().includes("unutrasnja_emigracija") ||
-        title.toLowerCase().includes("unutrasnja_emigracija")) {
-          showType = "unutrasnjaEmigracija";
-          withMusic = true;
-        } else {
-          showType = "alarmSaDaskomIMladjom"; // Default to 'alarmSaDaskomIMladjom'
-          withMusic = true;
-        }
+        // Show and music variant are derived in showClassifier.js, which reads
+        // both the file name and the title. See that file for why unknown
+        // episodes return "ostalo" instead of defaulting to the daily show.
+        const {showType, withMusic} = classifyEpisode({title, fileName});
 
         return {
           id: item.guid || item.link || item.title || "", // Use title or other fields if guid is not available
@@ -139,5 +104,22 @@ exports.getPodcasts = functions.https.onRequest(async (req, res) => {
   } catch (error) {
     console.error("Error fetching RSS feed:", error);
     res.status(500).send("Error fetching podcast feed");
+  }
+});
+
+// Cloud Function to handle 'getLivestreamUrl' request
+exports.getLivestreamUrl = functions.https.onRequest((req, res) => {
+  try {
+    // Respond with the livestream URL
+    res.status(200).json({
+      success: true,
+      url: LIVESTREAM_URL,
+    });
+  } catch (error) {
+    console.error("Error fetching livestream URL:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch livestream URL",
+    });
   }
 });
