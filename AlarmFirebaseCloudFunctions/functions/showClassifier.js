@@ -18,6 +18,9 @@
  * Alarm meant every unrecognised episode appeared under Alarm with Alarm's
  * artwork, which is how a whole show could exist in the feed for a year without
  * anyone noticing it was missing from the app.
+ *
+ * Provizorni podnevni program is the same show as Unutrašnja emigracija under
+ * an older name, so its 141 episodes classify as unutrasnjaEmigracija.
  */
 
 "use strict";
@@ -73,7 +76,8 @@ const FILE_RULES = [
   ["ljudiIzPodzemlja", /\bljp|ljudi\s*iz\s*podzemlja/],
   ["naIviciOfsajda", /\bnio\b|na\s*ivici\s*ofsajda/],
   ["unutrasnjaEmigracija", /unutra\w*\s*emigracija/],
-  ["provizorniPodnevniProgram", /provizorni\s*podnevni|podnevni\s*provizorni/],
+  // Provizorni podnevni program is Unutrašnja emigracija under another name.
+  ["unutrasnjaEmigracija", /provizorni\s*podnevni|podnevni\s*provizorni/],
   ["vecernjaSkolaRokenrola", /vecernja\w*\s*sko\w*|vecernjaskolarokenrola/],
   ["sportskiPozdrav", /sportski\s*pozdrav/],
   ["topleLjuckePrice", /tople\s*ljucke\s*price/],
@@ -105,7 +109,7 @@ const TITLE_RULES = [
   ["ljudiIzPodzemlja", /ljudi\s*iz\s*podzem[a-z]*|\blji?p\s*\d|\blji?p\b/],
   ["naIviciOfsajda", /na\s*ivici\s*ofsajda|\bnio\b/],
   ["vecernjaSkolaRokenrola", /ve\s*[a-z]*ernja\s*sko[a-z]*|\bvsr\b/],
-  ["provizorniPodnevniProgram", /p[a-z]{0,3}vi[a-z]*\s*podnevni|podnevni\s*p[a-z]{0,3}vi[a-z]*|\bppp\b/],
+  ["unutrasnjaEmigracija", /p[a-z]{0,3}vi[a-z]*\s*podnevni|podnevni\s*p[a-z]{0,3}vi[a-z]*|\bppp\b/],
   ["rastrojavanje", /rastrojavanje/],
   ["topleLjuckePrice", /tople?\s*ljucke|\btljp\b/],
   ["punaUstaPoezije", /puna\s*usta\s*poezije|\bpup\s*\d/],
