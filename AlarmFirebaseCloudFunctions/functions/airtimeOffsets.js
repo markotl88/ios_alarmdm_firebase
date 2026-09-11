@@ -33,6 +33,9 @@
  * estimate, so the number is negative.
  *
  * Zero, the default, does not mean correct. It means not measured.
+ *
+ * Keys are matched without regard to case, so a name copied straight out of
+ * the feed works as it appears there.
  */
 
 /** Keyed by the media file name from the enclosure URL. */
@@ -45,11 +48,22 @@ const EPISODE_OFFSETS = {
 };
 
 /**
+ * Looked up without regard to case. The feed writes the name one way and
+ * index.js lowercases it before anything else sees it, so a key copied
+ * straight out of the feed would never match — which is exactly what happened
+ * the first time.
+ */
+const NORMALISED = Object.fromEntries(
+    Object.entries(EPISODE_OFFSETS).map(([name, offset]) => [name.toLowerCase(), offset]),
+);
+
+/**
  * @param {string} fileName media file name from the enclosure
  * @return {number} seconds to add to the derived start, 0 when not measured
  */
 function airtimeOffset(fileName) {
-  const offset = EPISODE_OFFSETS[fileName];
+  if (!fileName) return 0;
+  const offset = NORMALISED[String(fileName).toLowerCase()];
   return Number.isFinite(offset) ? offset : 0;
 }
 
