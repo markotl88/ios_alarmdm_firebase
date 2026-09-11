@@ -9,6 +9,7 @@
 
 const functions = require("firebase-functions");
 const Parser = require("rss-parser");
+const {airedAt} = require("./airtime");
 const {classifyEpisode} = require("./showClassifier");
 const parser = new Parser();
 
@@ -45,6 +46,12 @@ exports.getPodcasts = functions.https.onRequest(async (req, res) => {
         // episodes return "ostalo" instead of defaulting to the daily show.
         const {showType, withMusic} = classifyEpisode({title, fileName});
 
+        // Publishing is automated and immediate, so the publish time minus the
+        // running time is when the broadcast started. See airtime.js for the
+        // measurement behind that, and for why it is not a schedule.
+        const duration = item.itunes && item.itunes.duration ? item.itunes.duration : "";
+        const airDate = airedAt({pubDate: item.pubDate, duration, withMusic});
+
         return {
           id: item.guid || item.link || item.title || "", // Use title or other fields if guid is not available
           title: title,
@@ -58,6 +65,7 @@ exports.getPodcasts = functions.https.onRequest(async (req, res) => {
           createdDate: item.pubDate ? new Date(item.pubDate) : null, // Convert pubDate to Date object
           showType: showType, // The derived Show type from the logic
           withMusic: withMusic, // Whether the podcast includes music or not
+          airedAt: airDate, // When it went out live, or null when not derivable
         };
       } catch (err) {
         console.error("Error processing podcast item:", err);
