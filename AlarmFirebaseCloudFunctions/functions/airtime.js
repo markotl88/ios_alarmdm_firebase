@@ -1,5 +1,7 @@
 "use strict";
 
+const {airtimeOffset} = require("./airtimeOffsets");
+
 /**
  * When an episode was broadcast.
  *
@@ -40,9 +42,10 @@ function durationInSeconds(duration) {
  * @param {string} episode.pubDate raw pubDate from the feed
  * @param {string} episode.duration iTunes duration
  * @param {boolean} episode.withMusic full cut, not the music-free one
+ * @param {string} episode.fileName media file name, for a measured correction
  * @return {Date|null} when the broadcast started, or null when unknown
  */
-function airedAt({pubDate, duration, withMusic}) {
+function airedAt({pubDate, duration, withMusic, fileName}) {
   if (!withMusic || !pubDate) return null;
 
   const published = new Date(pubDate);
@@ -53,7 +56,12 @@ function airedAt({pubDate, duration, withMusic}) {
   // subtracting it from the publish time means nothing.
   if (seconds < 600) return null;
 
-  return new Date(published.getTime() - seconds * 1000);
+  // pubDate is the upload, and uploading follows the end of the recording by
+  // a pause that is never zero and never the same twice — so this lands late
+  // unless someone has measured that episode. See airtimeOffsets.js.
+  const offset = airtimeOffset(fileName);
+
+  return new Date(published.getTime() - (seconds - offset) * 1000);
 }
 
 module.exports = {airedAt, durationInSeconds};

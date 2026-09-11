@@ -50,7 +50,7 @@ exports.getPodcasts = functions.https.onRequest(async (req, res) => {
         // running time is when the broadcast started. See airtime.js for the
         // measurement behind that, and for why it is not a schedule.
         const duration = item.itunes && item.itunes.duration ? item.itunes.duration : "";
-        const airDate = airedAt({pubDate: item.pubDate, duration, withMusic});
+        const airDate = airedAt({pubDate: item.pubDate, duration, withMusic, fileName});
 
         return {
           id: item.guid || item.link || item.title || "", // Use title or other fields if guid is not available
