@@ -115,6 +115,47 @@ exports.getPodcasts = functions.https.onRequest(async (req, res) => {
   }
 });
 
+/**
+ * How many episodes there are of each show.
+ *
+ * The app needs this to know which shows exist at all. It cannot work it out
+ * from getPodcasts: that is paginated, and page one is the last hundred
+ * episodes - a few weeks, six or seven shows. A show that last published in
+ * 2024 is just as real, and asking per show would mean parsing this feed once
+ * per show.
+ *
+ * Counted with the same classifier the episodes themselves go through, so a
+ * show is listed here exactly when at least one episode would be filed under
+ * it - including "ostalo", which is a row in the app like any other.
+ */
+exports.getShows = functions.https.onRequest(async (req, res) => {
+  try {
+    const feed = await parser.parseURL(RSS_FEED_URL);
+
+    const counts = {};
+    for (const item of feed.items) {
+      const podcastUrl = item.enclosure ? item.enclosure.url : "";
+      const fileName = podcastUrl ? podcastUrl.split("/").pop().toLowerCase() : "";
+      const {showType} = classifyEpisode({title: item.title || "", fileName});
+      counts[showType] = (counts[showType] || 0) + 1;
+    }
+
+    // The answer changes when an episode is published, which is a few times a
+    // day at most, and every caller gets the same one - so let it be cached
+    // rather than parsing five thousand items for each phone that opens.
+    res.set("Cache-Control", "public, max-age=1800, s-maxage=1800");
+    res.status(200).json({
+      totalItems: feed.items.length,
+      shows: Object.entries(counts)
+          .map(([showType, episodes]) => ({showType, episodes}))
+          .sort((a, b) => b.episodes - a.episodes),
+    });
+  } catch (error) {
+    console.error("Error counting shows:", error);
+    res.status(500).send("Error fetching podcast feed");
+  }
+});
+
 // Cloud Function to handle 'getLivestreamUrl' request
 exports.getLivestreamUrl = functions.https.onRequest((req, res) => {
   try {
