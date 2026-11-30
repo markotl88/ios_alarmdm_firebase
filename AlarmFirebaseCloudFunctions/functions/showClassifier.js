@@ -25,6 +25,8 @@
 
 "use strict";
 
+const {overrideFor} = require("./showOverrides");
+
 const DAYS = ["ponedeljak", "utorak", "sreda", "cetvrtak", "petak", "subota", "nedelja"];
 const MONTHS = ["januar", "februar", "mart", "april", "maj", "jun",
   "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"];
@@ -88,6 +90,7 @@ const FILE_RULES = [
   ["citanjac", /citanjac/],
   ["priceUMagli", /price\s*u\s*magli|radio\s*drama/],
   ["falis", /\bfalis\b/],
+  ["naucnaNedisciplina", /naucna\s*nediscipl/],
 ];
 
 /**
@@ -115,6 +118,7 @@ const TITLE_RULES = [
   ["punaUstaPoezije", /puna\s*usta\s*poezije|\bpup\s*\d/],
   ["mozemoSamoDaSeSlikamo", /mozemo\s*samo\s*da\s*se\s*slikamo|\bmsdss\b/],
   ["falis", /\bfalis\b/],
+  ["naucnaNedisciplina", /naucna\s*nediscipl/],
 ];
 
 /**
@@ -168,6 +172,12 @@ function classifyEpisode({title = "", fileName = ""} = {}) {
 
   // "bm" marks the version without music — it says nothing about which show.
   const withMusic = !/\bbm$/.test(stem) && !/\d+bm$/.test(stem);
+
+  // Named by hand, before anything is derived: these are the episodes whose
+  // file name and title say nothing about which show they are. See
+  // showOverrides.js.
+  const named = overrideFor(name);
+  if (named) return {showType: named, withMusic};
 
   for (const [key, pattern] of FILE_RULES) {
     if (pattern.test(stem)) return {showType: key, withMusic};
