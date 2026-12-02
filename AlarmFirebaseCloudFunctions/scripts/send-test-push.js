@@ -9,15 +9,19 @@
  * Outside functions/ on purpose: everything in there is uploaded on deploy,
  * and this has no business running in the cloud.
  *
- * Credentials, either one:
- *   gcloud auth application-default login
+ * Credentials, any one of:
+ *   --key /path/to/service-account.json
  *   GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
+ *   gcloud auth application-default login   (only if gcloud is installed)
+ *
+ * The key comes from Firebase console → Project settings → Service accounts →
+ * Generate new private key. Keep it outside this repository.
  *
  * Usage:
- *   node scripts/send-test-push.js <token> [--episode <showType>] [--title t] [--body b]
+ *   node scripts/send-test-push.js <token> [--episode <showType>] [--title t] [--body b] [--key path]
  *
  * Examples:
- *   node scripts/send-test-push.js "d4uF0z…"
+ *   node scripts/send-test-push.js "d4uF0z…" --key ~/keys/dasko-push.json
  *   node scripts/send-test-push.js "d4uF0z…" --episode unutrasnjaEmigracija
  *
  * The episode form is the one worth testing twice: once with the app open, to
@@ -27,12 +31,21 @@
 
 "use strict";
 
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
 const admin = require("../functions/node_modules/firebase-admin");
 
 const [, , token, ...rest] = process.argv;
 
 if (!token || token.startsWith("--")) {
-  console.error("usage: node scripts/send-test-push.js <token> [--episode <showType>] [--title t] [--body b]");
+  console.error("usage: node scripts/send-test-push.js <token> [--episode <showType>] [--title t] [--body b] [--key path]");
+  process.exit(1);
+}
+
+if (token.startsWith("<") || token.length < 60) {
+  console.error(`That does not look like a registration token: ${token}`);
+  console.error("It is the long string the debug build logs as \"fcm token: …\", and shows under the switches in Ostalo → Obaveštenja.");
   process.exit(1);
 }
 
@@ -51,10 +64,41 @@ const title = flag("title") || (show ? "Nova epizoda" : "Proba");
 const body = flag("body") ||
   (show ? "Tap da otvoriš epizode ove emisije." : "Ako ovo vidiš, isporuka radi.");
 
-admin.initializeApp({
-  credential: admin.credential.applicationDefault(),
-  projectId: "dasko-i-mladja",
-});
+/**
+ * Something to sign the request with.
+ *
+ * Checked before the send rather than after: applicationDefault() with no
+ * credentials anywhere falls through to the metadata server, which exists
+ * only inside Google Cloud, and the failure then reads "getaddrinfo ENOTFOUND
+ * metadata.google.internal" - which says nothing about what is missing.
+ * @return {object} A firebase-admin credential.
+ */
+function credential() {
+  const keyPath = flag("key") || process.env.GOOGLE_APPLICATION_CREDENTIALS;
+  if (keyPath) {
+    const resolved = keyPath.startsWith("~")
+      ? path.join(os.homedir(), keyPath.slice(1))
+      : keyPath;
+    if (!fs.existsSync(resolved)) {
+      console.error(`No service account key at ${resolved}`);
+      process.exit(1);
+    }
+    return admin.credential.cert(JSON.parse(fs.readFileSync(resolved, "utf8")));
+  }
+
+  const adc = path.join(os.homedir(), ".config", "gcloud", "application_default_credentials.json");
+  if (fs.existsSync(adc)) return admin.credential.applicationDefault();
+
+  console.error("No credentials. Either:");
+  console.error("  1. Firebase console → Project settings → Service accounts → Generate new private key,");
+  console.error("     save it outside this repository, and pass --key /path/to/that.json");
+  console.error("  2. or, with gcloud installed: gcloud auth application-default login");
+  console.error("");
+  console.error("Neither is needed for a one-off: Firebase console → Messaging → step 1 → Send test message.");
+  process.exit(1);
+}
+
+admin.initializeApp({credential: credential(), projectId: "dasko-i-mladja"});
 
 const data = show ? {kind: "episode", showType: show} : {kind: "announcement"};
 
