@@ -172,3 +172,6 @@ exports.getLivestreamUrl = functions.https.onRequest((req, res) => {
     });
   }
 });
+
+// Notification delivery has its own schedule; reading the catalog never sends pushes.
+exports.notifyNewEpisodes = require("./pushNotifications").notifyNewEpisodes;

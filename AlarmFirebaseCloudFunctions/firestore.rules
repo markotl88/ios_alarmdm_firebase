@@ -1,0 +1,7 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only the Admin SDK in Cloud Functions uses delivery state.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

@@ -18,11 +18,17 @@
  * Generate new private key. Keep it outside this repository.
  *
  * Usage:
- *   node scripts/send-test-push.js <token> [--episode <showType>] [--title t] [--body b] [--key path]
+ *   node scripts/send-test-push.js <token> [--episode <showType>] [--link <url>]
+ *                                          [--title t] [--body b] [--key path]
  *
  * Examples:
  *   node scripts/send-test-push.js "d4uF0z…" --key ~/keys/dasko-push.json
  *   node scripts/send-test-push.js "d4uF0z…" --episode unutrasnjaEmigracija
+ *   node scripts/send-test-push.js "d4uF0z…" --link https://www.patreon.com/daskoimladja
+ *
+ * A --link push opens that page in the browser on tap. The app only opens
+ * patreon.com, so this is for support campaigns and nothing else - including
+ * the shows that have a Patreon but no page of their own in the app.
  *
  * The episode form is the one worth testing twice: once with the app open, to
  * see the banner, and once with the phone locked, to see that tapping it opens
@@ -39,7 +45,7 @@ const admin = require("../functions/node_modules/firebase-admin");
 const [, , token, ...rest] = process.argv;
 
 if (!token || token.startsWith("--")) {
-  console.error("usage: node scripts/send-test-push.js <token> [--episode <showType>] [--title t] [--body b] [--key path]");
+  console.error("usage: node scripts/send-test-push.js <token> [--episode <showType>] [--link <url>] [--title t] [--body b] [--key path]");
   process.exit(1);
 }
 
@@ -60,9 +66,36 @@ function flag(name) {
 }
 
 const show = flag("episode");
-const title = flag("title") || (show ? "Nova epizoda" : "Proba");
-const body = flag("body") ||
-  (show ? "Tap da otvoriš epizode ove emisije." : "Ako ovo vidiš, isporuka radi.");
+const link = flag("link");
+
+if (show && link) {
+  console.error("--episode and --link are two different taps; send one or the other.");
+  process.exit(1);
+}
+
+// The allowlist in PushNotifications.swift, repeated here so a typo fails
+// before the push rather than as a notification that does nothing on tap.
+if (link && !/^https:\/\/(www\.)?patreon\.com\//.test(link)) {
+  console.error(`The app opens patreon.com and nothing else, so it would ignore ${link}`);
+  process.exit(1);
+}
+
+/** @return {string} The default title, by what the tap does. */
+function defaultTitle() {
+  if (show) return "Nova epizoda";
+  if (link) return "Podrži emisiju";
+  return "Proba";
+}
+
+/** @return {string} The default body, by what the tap does. */
+function defaultBody() {
+  if (show) return "Tap da otvoriš epizode ove emisije.";
+  if (link) return "Tap vodi na Patreon.";
+  return "Ako ovo vidiš, isporuka radi.";
+}
+
+const title = flag("title") || defaultTitle();
+const body = flag("body") || defaultBody();
 
 /**
  * Something to sign the request with.
@@ -100,7 +133,9 @@ function credential() {
 
 admin.initializeApp({credential: credential(), projectId: "dasko-i-mladja"});
 
-const data = show ? {kind: "episode", showType: show} : {kind: "announcement"};
+let data = {kind: "announcement"};
+if (show) data = {kind: "episode", showType: show};
+else if (link) data = {kind: "link", url: link};
 
 admin.messaging().send({
   token,
