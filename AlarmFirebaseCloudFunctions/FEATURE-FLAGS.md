@@ -66,18 +66,35 @@ made through - sending, checking, taking back, asking where it got to - so it
 stops all of them at once, including a status timer left running from before.
 `isConfigured` reads the same thing, so the section in settings, the button in
 the player and the swipe action on an episode row go together, address left in
-the defaults or not. RadioCaster also watches the flag, so a player already on
-screen loses the button rather than keeping a dead one. What revoking does not
-do is silence the radio: it is still playing what it was handed, and the app
-simply stops having anything to say about it.
+the defaults or not. RadioCaster watches the flag, so a player already on screen
+loses the button rather than keeping a dead one.
+
+Checking at the start of an operation is not enough on its own, because an
+operation is a request, a wait, and a decision made on the answer: access can
+go away in the middle, and by then the work is holding its own client. So each
+one carries a generation, the revocation bumps it and cancels what is in
+flight, and nothing acts on an answer from before. A flag switched off and
+straight back on does not revive what was in the air in between either.
+
+What revoking does not do is silence the radio: it is still playing what it was
+handed, and the app simply stops having anything to say about it.
 
 `push` is kept apart from what the person asked for. The stored switches stay
 as they were; the effective permission is the switch *and* the flag, so
-revoking unsubscribes from both topics, stops registering with APNs and stops
-showing a banner in the foreground, while giving the flag back gives the feature
+revoking unsubscribes from both topics, stops showing a banner in the
+foreground, and stops auto-init, while giving the flag back gives the feature
 back as it was rather than as new. Without this, a device that had notifications
 on and then lost the flag would keep receiving them with no switch left to turn
 them off. Notifications already sent cannot be recalled.
+
+The unsubscribe is the part that matters, and it needs an FCM token, which needs
+an APNs token - so a launch that finds a subscription still standing registers
+for one even though the feature is off, finishes the teardown, and only then
+stops. `push.subscribed` is written before subscribing and cleared after a clean
+teardown, so an unsubscribe interrupted by the app being killed is retried on
+the next launch rather than left behind forever. Registering is not
+unregistering: nothing here touches the APNs registration other parts of the app
+depend on.
 
 ## Validation
 
