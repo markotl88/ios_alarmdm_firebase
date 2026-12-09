@@ -56,12 +56,28 @@ The radio is not. There is one of them in the world, it is one person's own
 hardware, and `radio` is expected to stay on exactly one id in `a.ids` forever.
 Everyone else would get a button whose only possible outcome is an error.
 
-Taking a flag back works the same way and leaves nothing behind. `radio` is
-checked in `RadioCaster.isConfigured`, which every control that mentions the
-radio goes through, and again before the app follows a handover at launch - so
-revoking it removes the section in settings, the button in the player and the
-swipe action on an episode row together, address in the defaults or not. No
-gesture and no leftover setting reaches past it.
+## Taking a flag back
+
+Both flags are meant to survive being revoked, because hiding a row is not the
+same as switching a feature off.
+
+`radio` is checked in `RadioCaster.client`, which every request to the radio is
+made through - sending, checking, taking back, asking where it got to - so it
+stops all of them at once, including a status timer left running from before.
+`isConfigured` reads the same thing, so the section in settings, the button in
+the player and the swipe action on an episode row go together, address left in
+the defaults or not. RadioCaster also watches the flag, so a player already on
+screen loses the button rather than keeping a dead one. What revoking does not
+do is silence the radio: it is still playing what it was handed, and the app
+simply stops having anything to say about it.
+
+`push` is kept apart from what the person asked for. The stored switches stay
+as they were; the effective permission is the switch *and* the flag, so
+revoking unsubscribes from both topics, stops registering with APNs and stops
+showing a banner in the foreground, while giving the flag back gives the feature
+back as it was rather than as new. Without this, a device that had notifications
+on and then lost the flag would keep receiving them with no switch left to turn
+them off. Notifications already sent cannot be recalled.
 
 ## Validation
 
