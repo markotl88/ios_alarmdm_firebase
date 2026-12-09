@@ -9,9 +9,13 @@
 
 const functions = require("firebase-functions");
 const Parser = require("rss-parser");
+const {initializeApp, getApps} = require("firebase-admin/app");
+const {getFirestore} = require("firebase-admin/firestore");
 const {airedAt} = require("./airtime");
 const {classifyEpisode} = require("./showClassifier");
+const {flagsFor, installId} = require("./featureFlags");
 const parser = new Parser();
+if (!getApps().length) initializeApp();
 
 // RSS feed URL
 const RSS_FEED_URL = "https://podcast.daskoimladja.com/feed.xml";
@@ -170,6 +174,31 @@ exports.getLivestreamUrl = functions.https.onRequest((req, res) => {
       success: false,
       message: "Failed to fetch livestream URL",
     });
+  }
+});
+
+/**
+ * Cloud Function to tell one install which features it gets.
+ *
+ * GET /getFlags?id=<install id>. The rules, the document shape and why a bad
+ * value reads as off are all in featureFlags.js.
+ *
+ * The answer is for that id and for nobody else, so nothing in between may
+ * keep it - hence `private`. Five minutes on the phone is short enough that
+ * enrolling a device is visible while somebody is watching for it, and long
+ * enough that this is not a cold start on every launch.
+ */
+exports.getFlags = functions.https.onRequest(async (req, res) => {
+  try {
+    const snapshot = await getFirestore().doc("config/flags").get();
+    res.set("Cache-Control", "private, max-age=300");
+    res.status(200).json(flagsFor(snapshot.exists ? snapshot.data() : null, installId(req.query.id)));
+  } catch (error) {
+    // Deliberately not an empty answer with a 200: a phone that already knows
+    // its flags should keep them rather than be told everything is off.
+    console.error("Error reading feature flags:", error);
+    res.set("Cache-Control", "no-store");
+    res.status(503).send("Feature flags unavailable");
   }
 });
 
