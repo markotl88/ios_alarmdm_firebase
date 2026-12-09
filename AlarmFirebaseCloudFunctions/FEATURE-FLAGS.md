@@ -43,18 +43,25 @@ function reads this.
    answer is cached for five minutes.
 
 The row is deliberately not debug-only: the phone that matters most is this app
-installed from the App Store, where a debug-only row would not exist.
+installed from the App Store, where a debug-only row would not exist. It is
+safe to leave findable, because the id does nothing until it is in the list -
+which is also why the gesture no longer reveals the radio itself.
 
 ## Giving a feature to everybody
 
 Set it on group `b`. No release, no review, no build number. Notifications are
-meant to go this way once they have been watched on one phone for a while; the
-radio is one person's own hardware and stays in `a`.
+meant to go this way once they have been watched on one phone for a while.
 
-Taking one back works the same way, with one exception: an address already typed
-into the radio section keeps that section visible on that device, and the
-version-row gesture still reveals it on any device. Flags decide who is *offered*
-the radio, not who is capable of reaching it.
+The radio is not. There is one of them in the world, it is one person's own
+hardware, and `radio` is expected to stay on exactly one id in `a.ids` forever.
+Everyone else would get a button whose only possible outcome is an error.
+
+Taking a flag back works the same way and leaves nothing behind. `radio` is
+checked in `RadioCaster.isConfigured`, which every control that mentions the
+radio goes through, and again before the app follows a handover at launch - so
+revoking it removes the section in settings, the button in the player and the
+swipe action on an episode row together, address in the defaults or not. No
+gesture and no leftover setting reaches past it.
 
 ## Validation
 
