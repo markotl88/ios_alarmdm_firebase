@@ -183,15 +183,20 @@ exports.getLivestreamUrl = functions.https.onRequest((req, res) => {
  * GET /getFlags?id=<install id>. The rules, the document shape and why a bad
  * value reads as off are all in featureFlags.js.
  *
- * The answer is for that id and for nobody else, so nothing in between may
- * keep it - hence `private`. Five minutes on the phone is short enough that
- * enrolling a device is visible while somebody is watching for it, and long
- * enough that this is not a cold start on every launch.
+ * Not cached, by anything, anywhere.
+ *
+ * `private, max-age=300` was the first answer and it was the wrong one: it
+ * keeps nothing in between from holding the answer, but it tells the phone to
+ * hold it too, and URLSession obliges. A device enrolled a minute after it
+ * last asked went on being told it was in the default group, with nothing on
+ * screen to say why. The app keeps its own copy of the last answer in
+ * UserDefaults, which is the cache that was actually wanted - this one only
+ * has to be true when it is asked.
  */
 exports.getFlags = functions.https.onRequest(async (req, res) => {
   try {
     const snapshot = await getFirestore().doc("config/flags").get();
-    res.set("Cache-Control", "private, max-age=300");
+    res.set("Cache-Control", "no-store");
     res.status(200).json(flagsFor(snapshot.exists ? snapshot.data() : null, installId(req.query.id)));
   } catch (error) {
     // Deliberately not an empty answer with a 200: a phone that already knows
@@ -204,3 +209,10 @@ exports.getFlags = functions.https.onRequest(async (req, res) => {
 
 // Notification delivery has its own schedule; reading the catalog never sends pushes.
 exports.notifyNewEpisodes = require("./pushNotifications").notifyNewEpisodes;
+
+// Closed-test sign-ups from the form on markostajic.com, and their export for Play Console.
+const testers = require("./testers");
+exports.testerSignup = testers.testerSignup;
+exports.testersCsv = testers.testersCsv;
+exports.testerFeedback = testers.testerFeedback;
+exports.feedbackCsv = testers.feedbackCsv;
