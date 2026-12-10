@@ -1,11 +1,18 @@
 # Episode push delivery
 
-Prepared, not deployed. Project: `dasko-i-mladja`.
+Project: `dasko-i-mladja`. The scheduled function already exists; the Android topic update is ready for targeted deployment.
 
 `functions/pushNotifications.js` exports `notifyNewEpisodes`, a second-generation
 scheduled function in `us-central1`, checking the public RSS feed every 15 minutes.
-Only the `ios_episodes` topic receives automatic messages. Manual announcements
-are sent through Firebase Console to `ios_announcements`.
+Automatic messages go to `ios_episodes` and `android_episodes` together, as one
+message with a topic condition. Manual announcements are sent through Firebase
+Console to `ios_announcements` and `android_announcements` (a console campaign
+can target both with the same condition). Debug builds listen on `ios_dev_*` and
+`android_dev_*`, which nothing sends to automatically.
+
+Android has no APNs block to lean on: the `android` block names the
+`new_episodes` channel, collapses a repeat of the same episode, and expires
+after a day like `apns-expiration`.
 
 The first invocation records a baseline and sends nothing. Old publications,
 backfills, future dates, missing media and duplicate media URLs are excluded.
@@ -24,9 +31,7 @@ invocations, retry after failure, and empty-feed protection.
 
 ## Deployment after approval
 
-The project currently has no Firestore database. The following creates a persistent
-database plus a scheduled Cloud Function and Cloud Scheduler job; Firebase/Google
-Cloud usage may incur charges.
+The project already has its push function and Firestore-backed endpoints. For an existing project, update only the required functions. Database creation below is for a new project only; do not recreate an existing database. Firebase/Google Cloud usage may incur charges.
 
 ```sh
 firebase firestore:databases:create '(default)' --location us-central1 --project dasko-i-mladja

@@ -68,7 +68,8 @@ test("new episode sends once across repeated invocations", async () => {
   await h.run();
   await h.run();
   assert.equal(h.sent.length, 1);
-  assert.equal(h.sent[0].topic, "ios_episodes");
+  assert.equal(h.sent[0].condition, "'ios_episodes' in topics || 'android_episodes' in topics");
+  assert.equal(h.sent[0].android.notification.channelId, "new_episodes");
   assert.equal(h.sent[0].data.kind, "episode");
 });
 test("failed send is retried only after the reservation expires", async () => {

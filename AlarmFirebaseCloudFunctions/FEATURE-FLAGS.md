@@ -32,15 +32,19 @@ know are ignored, and a feature the app knows but the document omits is off.
 `firestore.rules` denies all direct client access; only the Admin SDK inside the
 function reads this.
 
+The Android app (`com.msorg.daskoimladja`) reads the same document and only the
+`push` flag. Its install id is a UUID in the `flags` shared preferences, kept out
+of Auto Backup so it does not outlive the install.
+
 ## Enrolling a device
 
-1. Ostalo → tap **Verzija** seven times.
+1. Ostalo → tap **Verzija** seven times (same on Android).
 2. **Kopiraj install id** appears under it. The second line also shows which
    group the backend currently puts this install in, so the step after this one
    can be checked without a cable.
 3. Add the id to `a.ids` in `config/flags`.
 4. Reopen the app. Flags are re-read on every return to the foreground, and the
-   answer is cached for five minutes.
+   endpoint uses Cache-Control: no-store; the app retains its last successful answer for offline use.
 
 The row is deliberately not debug-only: the phone that matters most is this app
 installed from the App Store, where a debug-only row would not exist. It is

@@ -43,10 +43,17 @@ exports.notifyNewEpisodes = onSchedule({
     });
     if (!reserved) continue;
     const {showType} = classifyEpisode({title: episode.title, fileName: episode.url.split("/").pop().toLowerCase()});
+    // One message for both platforms, so a retry can never have reached
+    // one of them and not the other. Each platform ignores the other's block.
     const messageId = await getMessaging().send({
-      topic: "ios_episodes",
+      condition: "'ios_episodes' in topics || 'android_episodes' in topics",
       notification: {title: "Nova epizoda", body: episode.title},
       data: {kind: "episode", showType, episodeURL: episode.url},
+      android: {
+        collapseKey: episode.id,
+        ttl: 86400 * 1000,
+        notification: {channelId: "new_episodes", tag: episode.id},
+      },
       apns: {
         headers: {"apns-collapse-id": episode.id, "apns-expiration": String(Math.floor(Date.now() / 1000) + 86400)},
         payload: {aps: {"sound": "default", "thread-id": "new-episodes"}},

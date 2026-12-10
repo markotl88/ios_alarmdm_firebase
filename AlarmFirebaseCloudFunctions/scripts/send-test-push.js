@@ -141,6 +141,8 @@ admin.messaging().send({
   token,
   notification: {title, body},
   data,
+  // The Android app's two channels; an iOS token ignores this block.
+  android: {notification: {channelId: show ? "new_episodes" : "announcements"}},
   apns: {
     payload: {aps: {sound: "default"}},
     // Same episode twice is one notification rather than two.
