@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daško i Mlađa – Politika privatnosti</title>
+<link rel="alternate" hreflang="en" href="en/">
+<style>
+  :root { --blue: #4f9ab7; --ink: #1d1d1f; --muted: #5f6368; --line: #e3e6e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: #fff; }
+  header { background: var(--blue); color: #fff; padding: 32px 20px 28px; }
+  header .wrap, main { max-width: 760px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.2; }
+  header p { margin: 0; opacity: .92; }
+  header a { color: #fff; font-weight: 600; }
+  main { padding: 8px 20px 48px; }
+  h2 { font-size: 19px; margin: 32px 0 6px; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 22px; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 20px; }
+  .box { background: #f3f8fa; border-left: 4px solid var(--blue); padding: 12px 16px; margin: 16px 0; }
+  a { color: #1a6f8f; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 10px 0; }
+  th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 8px 6px; }
+  th { font-weight: 600; }
+  td:first-child { width: 30%; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Daško i Mlađa – Politika privatnosti</h1>
+    <p>Aplikacija za Android i iOS · <a href="en/">English</a></p>
+  </div>
+</header>
+<main>
+<p class="meta">Važi od 10. decembra 2026.</p>
+
+<div class="box">
+  <strong>Ukratko:</strong> aplikacija nema naloge ni prijavu i ne traži tvoje ime, e-adresu, broj telefona ni lokaciju.
+  Zabeleške, beleške, omiljene i preuzete epizode i dokle si stigao sa slušanjem čuvaju se na tvom uređaju
+  (na iPhone-u i u tvom privatnom iCloud-u, ako ga koristiš). Ne prodajemo podatke, ne prikazujemo reklame i ne pratimo te kroz druge aplikacije.
+</div>
+
+<h2>Na šta se odnosi</h2>
+<p>Ova politika važi za aplikaciju „Daško i Mlađa“ za Android (Google Play, com.msorg.daskoimladja) i za iPhone, iPad, Mac i CarPlay (App Store).
+Gde se platforme razlikuju, to je posebno navedeno.</p>
+
+<h2>Ko smo</h2>
+<p>Aplikaciju razvija i održava Marko Stajić, kao nezavisni programer, za slušaoce emisije Daško i Mlađa.
+Za sva pitanja o privatnosti piši na <a href="mailto:marko.stajic@gmail.com">marko.stajic@gmail.com</a>.</p>
+
+<h2>Podaci koji ostaju kod tebe</h2>
+<p>Sledeće se čuva u memoriji aplikacije na tvom uređaju i ne šalje se nama:</p>
+<ul>
+  <li>zabeleške (trenutak u emisiji), beleške uz njih i kategorije;</li>
+  <li>dokle si stigao u svakoj epizodi, odslušane i omiljene epizode;</li>
+  <li>preuzete epizode (audio fajlovi);</li>
+  <li>podešavanja aplikacije;</li>
+  <li>tehnički dnevnik rada aplikacije (log), koji služi za otklanjanje grešaka i ne napušta uređaj automatski.</li>
+</ul>
+<p><strong>iOS – iCloud.</strong> Ako si prijavljen na iCloud, aplikacija zabeleške, kategorije, omiljene epizode i napredak slušanja
+sinhronizuje preko Apple-ovog servisa CloudKit, u <em>privatnu</em> bazu tvog iCloud naloga, da bi bili isti na svim tvojim Apple uređajima.
+Te podatke čuva Apple po svojim pravilima; mi im nemamo pristup. Kopiju u iCloud-u možeš obrisati u podešavanjima uređaja
+(tvoj Apple nalog → iCloud → upravljanje prostorom), a sinhronizaciju isključiti za ovu aplikaciju u podešavanjima iCloud-a.</p>
+<p><strong>Android – rezervna kopija.</strong> Ako je na telefonu uključeno Google-ovo pravljenje rezervne kopije, Android može ove podatke
+(bez preuzetih epizoda i bez identifikatora instalacije) da sačuva na tvom Google nalogu i vrati ih na novi telefon.
+To radi Google po tvojim podešavanjima; mi tim kopijama nemamo pristup.</p>
+
+<h2>Podaci koji se šalju preko mreže</h2>
+<table>
+  <tr><th>Šta</th><th>Kome i zašto</th></tr>
+  <tr>
+    <td>Spisak epizoda i emisija, adresa radio strima</td>
+    <td>Našem serveru na Google Cloud-u (Firebase Cloud Functions), da bi aplikacija prikazala epizode i pustila radio. Zahtevi ne sadrže podatke o tebi. Kao i svaki web server, Google Cloud može privremeno zabeležiti tehničke podatke zahteva, kao što je IP adresa.</td>
+  </tr>
+  <tr>
+    <td>Slušanje radija i epizoda, preuzimanje</td>
+    <td>Audio se učitava direktno sa servera emisije (daskoimladja.com) i servisa preko kog se epizode objavljuju. Ti serveri, kao i svaki web server, vide IP adresu uređaja koji šalje zahtev.</td>
+  </tr>
+  <tr>
+    <td>Identifikator instalacije</td>
+    <td>Nasumičan broj koji aplikacija napravi pri prvom pokretanju. Šalje se našem serveru samo da bi on odgovorio koje su funkcije uključene za tu instalaciju (na primer obaveštenja, koja se uvode postepeno). Nije povezan sa tvojim imenom, nalogom ni uređajem i nestaje kad obrišeš aplikaciju.</td>
+  </tr>
+  <tr>
+    <td>Anonimna statistika korišćenja</td>
+    <td>Servisu <a href="https://aptabase.com/legal/privacy">Aptabase</a> (serveri u EU). Šalju se samo brojevi o korišćenju pojedinih funkcija – na primer da je otvoren ekran sa zabeleškama, da je pokrenuta zabeleška uživo ili iz epizode, i okvirni broj sačuvanih zabeleški (0, 1–5, 6–20, 20+) – uz verziju aplikacije, verziju sistema, model uređaja i jezik. Ne šalju se naslovi, beleške, ono što slušaš ni bilo kakav identifikator. Aptabase iz IP adrese određuje samo zemlju i ne čuva samu adresu. Statistiku možeš isključiti u aplikaciji: <em>Ostalo → Ne šalji anonimnu statistiku</em>.</td>
+  </tr>
+  <tr>
+    <td>Obaveštenja (push)</td>
+    <td>Samo ako ih uključiš u <em>Ostalo → Obaveštenja</em> i dozvoliš ih na uređaju. Tada aplikacija preko Google-ovog servisa Firebase Cloud Messaging (na iOS-u uz Apple Push Notification service) dobija adresu za isporuku (token) i prijavljuje se na teme „najave“ i/ili „nove epizode“. Obaveštenja se šalju na teme, ne pojedinačnim osobama; mi ne čuvamo tokene. Kad isključiš prekidače, aplikacija se odjavljuje sa tema.</td>
+  </tr>
+</table>
+
+<h2>Šta ne radimo</h2>
+<ul>
+  <li>Ne tražimo nalog, ime, e-adresu, broj telefona ni datum rođenja.</li>
+  <li>Ne koristimo lokaciju, kontakte, kameru, mikrofon ni fotografije.</li>
+  <li>Nema reklama i reklamnih identifikatora; ne pratimo te kroz druge aplikacije i sajtove.</li>
+  <li>Ne prodajemo i ne iznajmljujemo podatke i ne delimo ih ni sa kim osim servisa navedenih gore, samo u navedenu svrhu.</li>
+</ul>
+
+<h2>Dozvole</h2>
+<ul>
+  <li><strong>Internet i stanje mreže</strong> – za slušanje i preuzimanje, i da bi preuzimanje „samo preko Wi-Fi mreže“ znalo kakva je veza.</li>
+  <li><strong>Obaveštenja</strong> – za push obaveštenja ako ih uključiš, a na Androidu i za kontrole reprodukcije.</li>
+  <li><strong>Rad u pozadini</strong> – da bi radio i epizode svirali i kad je ekran ugašen (uključujući CarPlay i Android Auto), i da bi se preuzimanje završilo.</li>
+  <li><strong>Lokalna mreža (iOS)</strong> – ako je aplikacija zatraži, koristi se samo za slanje zvuka na uređaj u tvojoj mreži; ništa se tim putem ne šalje van tvoje mreže.</li>
+</ul>
+
+<h2>Linkovi ka drugim servisima</h2>
+<p>Aplikacija otvara spoljne stranice i aplikacije kad to sam izabereš: sajt emisije, Patreon, PayPal, prodavnicu, Instagram, e-poštu i SMS.
+Za njih važe pravila privatnosti tih servisa.</p>
+
+<h2>Koliko dugo čuvamo podatke</h2>
+<p>Podaci na uređaju ostaju dok ih ne obrišeš ili ne ukloniš aplikaciju; kopija u iCloud-u dok je ne obrišeš. Anonimnu statistiku čuva Aptabase po svojoj politici,
+a tehničke zapise Google Cloud ograničeno vreme po Google-ovim pravilima.</p>
+
+<h2>Tvoja prava i brisanje</h2>
+<p>Pošto aplikacija ne vodi naloge i ne šalje nam lične podatke, sve što je tvoje možeš obrisati sam: u aplikaciji (pojedinačne zabeleške i preuzimanja),
+brisanjem podataka aplikacije u podešavanjima telefona, uklanjanjem aplikacije, a kopiju u iCloud-u u podešavanjima iCloud-a.
+Za pitanja i zahteve u vezi sa privatnošću, uključujući prava po GDPR-u i srpskom Zakonu o zaštiti podataka o ličnosti,
+piši na <a href="mailto:marko.stajic@gmail.com">marko.stajic@gmail.com</a>.</p>
+
+<h2>Deca</h2>
+<p>Aplikacija nije namenjena deci mlađoj od 13 godina i svesno ne prikuplja njihove podatke.</p>
+
+<h2>Bezbednost</h2>
+<p>Sva komunikacija sa serverima ide preko šifrovane veze (HTTPS).</p>
+
+<h2>Izmene</h2>
+<p>Ako se ova politika promeni, nova verzija biće objavljena na ovoj stranici sa novim datumom.</p>
+</main>
+</body>
+</html>
