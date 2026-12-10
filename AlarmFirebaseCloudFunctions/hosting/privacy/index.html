@@ -38,7 +38,7 @@
 <p class="meta">Važi od 10. decembra 2026.</p>
 
 <div class="box">
-  <strong>Ukratko:</strong> aplikacija nema naloge ni prijavu i ne traži tvoje ime, e-adresu, broj telefona ni lokaciju.
+  <strong>Ukratko:</strong> aplikacija nema naloge ni prijavu i ne zahteva tvoje ime, e-adresu ili broj telefona i ne traži GPS lokaciju. Analitika može odrediti zemlju i region iz IP adrese, kao što je opisano u nastavku.
   Zabeleške, beleške, omiljene i preuzete epizode i dokle si stigao sa slušanjem čuvaju se na tvom uređaju
   (na iPhone-u i u tvom privatnom iCloud-u, ako ga koristiš). Ne prodajemo podatke, ne prikazujemo reklame i ne pratimo te kroz druge aplikacije.
 </div>
@@ -73,7 +73,7 @@ To radi Google po tvojim podešavanjima; mi tim kopijama nemamo pristup.</p>
   <tr><th>Šta</th><th>Kome i zašto</th></tr>
   <tr>
     <td>Spisak epizoda i emisija, adresa radio strima</td>
-    <td>Našem serveru na Google Cloud-u (Firebase Cloud Functions), da bi aplikacija prikazala epizode i pustila radio. Zahtevi ne sadrže podatke o tebi. Kao i svaki web server, Google Cloud može privremeno zabeležiti tehničke podatke zahteva, kao što je IP adresa.</td>
+    <td>Našem serveru na Google Cloud-u (Firebase Cloud Functions), da bi aplikacija prikazala epizode i pustila radio. Ovi zahtevi ne uključuju nalog niti tvoje ime. Google Cloud prima IP adresu i može beležiti tehničke metapodatke zahteva radi isporuke, zaštite i održavanja usluge.</td>
   </tr>
   <tr>
     <td>Slušanje radija i epizoda, preuzimanje</td>
@@ -81,22 +81,22 @@ To radi Google po tvojim podešavanjima; mi tim kopijama nemamo pristup.</p>
   </tr>
   <tr>
     <td>Identifikator instalacije</td>
-    <td>Nasumičan broj koji aplikacija napravi pri prvom pokretanju. Šalje se našem serveru samo da bi on odgovorio koje su funkcije uključene za tu instalaciju (na primer obaveštenja, koja se uvode postepeno). Nije povezan sa tvojim imenom, nalogom ni uređajem i nestaje kad obrišeš aplikaciju.</td>
+    <td>Nasumičan identifikator napravljen pri prvom pokretanju, koji se šalje našem serveru radi provere dostupnosti funkcija za tu instalaciju. Nije reklamni ni hardverski identifikator i ne povezujemo ga sa tvojim imenom ili nalogom. Uklanjanjem aplikacije briše se lokalna kopija, ali kopije mogu ostati u serverskoj konfiguraciji ili tehničkim zapisima. Ova provera radi nezavisno od podešavanja obaveštenja.</td>
   </tr>
   <tr>
     <td>Anonimna statistika korišćenja</td>
-    <td>Servisu <a href="https://aptabase.com/legal/privacy">Aptabase</a> (serveri u EU). Šalju se samo brojevi o korišćenju pojedinih funkcija – na primer da je otvoren ekran sa zabeleškama, da je pokrenuta zabeleška uživo ili iz epizode, i okvirni broj sačuvanih zabeleški (0, 1–5, 6–20, 20+) – uz verziju aplikacije, verziju sistema, model uređaja i jezik. Ne šalju se naslovi, beleške, ono što slušaš ni bilo kakav identifikator. Aptabase iz IP adrese određuje samo zemlju i ne čuva samu adresu. Statistiku možeš isključiti u aplikaciji: <em>Ostalo → Ne šalji anonimnu statistiku</em>.</td>
+    <td>Šalje se servisu <a href="https://aptabase.com/legal/privacy">Aptabase</a> (EU region) radi razumevanja i unapređenja korišćenja funkcija. Događaji obuhvataju otvaranje ekrana sa zabeleškama, pokretanje zabeleške uživo ili iz epizode i okvirni broj sačuvanih zabeleški (0, 1–5, 6–20, 20+). Uz događaje se šalju vreme, kratkotrajni identifikator sesije i tehnički metapodaci poput verzije aplikacije i sistema, modela uređaja i jezika. U tim događajima ne šaljemo tekst zabeleški, naslove epizoda ni pozicije slušanja. Za ovu statistiku ne koristi se trajni identifikator uređaja niti reklamni identifikator. Aptabase iz IP adrese određuje zemlju i region, a iz IP adrese i podataka o klijentu (user agent) izvodi dnevni pseudonimni identifikator; prema njegovoj politici, samu IP adresu ne zadržava. Buduće slanje statistike možeš isključiti kroz <em>Ostalo → Ne šalji anonimnu statistiku</em>.</td>
   </tr>
   <tr>
     <td>Obaveštenja (push)</td>
-    <td>Samo ako ih uključiš u <em>Ostalo → Obaveštenja</em> i dozvoliš ih na uređaju. Tada aplikacija preko Google-ovog servisa Firebase Cloud Messaging (na iOS-u uz Apple Push Notification service) dobija adresu za isporuku (token) i prijavljuje se na teme „najave“ i/ili „nove epizode“. Obaveštenja se šalju na teme, ne pojedinačnim osobama; mi ne čuvamo tokene. Kad isključiš prekidače, aplikacija se odjavljuje sa tema.</td>
+    <td>Kada uključiš obaveštenja kroz <em>Ostalo → Obaveštenja</em> i dozvoliš ih na uređaju, aplikacija koristi Firebase Cloud Messaging (i Apple Push Notification service na iOS-u) za isporuku. Firebase obrađuje tokene za isporuku, Firebase identifikatore instalacije, prijave na teme i tehničke metapodatke o aplikaciji i uređaju potrebne za rad servisa. Šaljemo na teme najava i/ili novih epizoda i ne vodimo zasebnu bazu tokena na našem backendu. Firebase i Apple obrađuju identifikatore isporuke u svojim servisima. Isključivanje prekidača odjavljuje aplikaciju sa tema; ne briše odmah sve zapise pružalaca usluga. Više u <a href="https://firebase.google.com/support/privacy">informacijama o privatnosti Firebase-a</a>.</td>
   </tr>
 </table>
 
 <h2>Šta ne radimo</h2>
 <ul>
   <li>Ne tražimo nalog, ime, e-adresu, broj telefona ni datum rođenja.</li>
-  <li>Ne koristimo lokaciju, kontakte, kameru, mikrofon ni fotografije.</li>
+  <li>Ne pristupamo GPS lokaciji, kontaktima, kameri, mikrofonu ni fotografijama. Aptabase može odrediti približnu zemlju i region iz IP adrese, kao što je opisano gore.</li>
   <li>Nema reklama i reklamnih identifikatora; ne pratimo te kroz druge aplikacije i sajtove.</li>
   <li>Ne prodajemo i ne iznajmljujemo podatke i ne delimo ih ni sa kim osim servisa navedenih gore, samo u navedenu svrhu.</li>
 </ul>
@@ -113,15 +113,14 @@ To radi Google po tvojim podešavanjima; mi tim kopijama nemamo pristup.</p>
 <p>Aplikacija otvara spoljne stranice i aplikacije kad to sam izabereš: sajt emisije, Patreon, PayPal, prodavnicu, Instagram, e-poštu i SMS.
 Za njih važe pravila privatnosti tih servisa.</p>
 
+<h2>Podrška i pružaoci usluga</h2>
+<p>Ako odlučiš da nam pošalješ email ili podeliš dijagnostički zapis, primamo kontakt podatke i sadržaj koji pošalješ i koristimo ih za odgovor ili rešavanje problema. Zapisi mogu sadržati identifikatore epizoda, pozicije reprodukcije i tehničke greške. Pregledaj ih pre deljenja. Google/Firebase, Apple, Aptabase i audio hosting servisi obrađuju podatke radi opisanih funkcija, uključujući preko svojih infrastrukturnih pružalaca. Aptabase je podešen na EU region; naš Firebase backend je u SAD, pa obrada može biti izvan tvoje zemlje.</p>
+
 <h2>Koliko dugo čuvamo podatke</h2>
-<p>Podaci na uređaju ostaju dok ih ne obrišeš ili ne ukloniš aplikaciju; kopija u iCloud-u dok je ne obrišeš. Anonimnu statistiku čuva Aptabase po svojoj politici,
-a tehničke zapise Google Cloud ograničeno vreme po Google-ovim pravilima.</p>
+<p>Lokalni podaci ostaju dok ih ne obrišeš ili ne ukloniš aplikaciju; rezervnim kopijama i iCloud kopijama upravljaš zasebno u podešavanjima naloga. Aptabase čuva analitičke podatke do pet godina prema svojoj <a href="https://aptabase.com/legal/privacy">trenutnoj politici</a>. Identifikatori instalacije u konfiguraciji funkcija čuvaju se dok su potrebni za upravljanje pristupom funkcijama. Firebase identifikatori instalacije, tokeni obaveštenja i infrastrukturni zapisi prate životni ciklus i podešavanja čuvanja odgovarajućeg servisa. Uklanjanje aplikacije ne garantuje brisanje serverskih zapisa i ne obećavamo automatsko brisanje svih podataka u roku od 90 dana.</p>
 
 <h2>Tvoja prava i brisanje</h2>
-<p>Pošto aplikacija ne vodi naloge i ne šalje nam lične podatke, sve što je tvoje možeš obrisati sam: u aplikaciji (pojedinačne zabeleške i preuzimanja),
-brisanjem podataka aplikacije u podešavanjima telefona, uklanjanjem aplikacije, a kopiju u iCloud-u u podešavanjima iCloud-a.
-Za pitanja i zahteve u vezi sa privatnošću, uključujući prava po GDPR-u i srpskom Zakonu o zaštiti podataka o ličnosti,
-piši na <a href="mailto:marko.stajic@gmail.com">marko.stajic@gmail.com</a>.</p>
+<p>Pojedinačne zabeleške i preuzimanja možeš obrisati u aplikaciji, lokalne podatke kroz Android podešavanja ili uklanjanjem aplikacije. iCloud kopijama i sistemskim rezervnim kopijama upravljaš zasebno kroz podešavanja naloga. Ovi postupci ne brišu automatski podatke koje su naši pružaoci usluga već obradili. Za zahteve u vezi sa privatnošću, uključujući pristup, ispravku, brisanje, ograničenje obrade ili prigovor gde su primenljivi po GDPR-u ili srpskom Zakonu o zaštiti podataka o ličnosti, piši na <a href="mailto:marko.stajic@gmail.com">marko.stajic@gmail.com</a>. Zahtev ćemo razmotriti prema primenljivom pravu i mogućnosti identifikovanja odgovarajućih zapisa; zbirnu statistiku možda nije moguće povezati sa tobom. Možeš se obratiti i nadležnom organu za zaštitu podataka. Aplikacija nema korisnički nalog niti automatski portal za brisanje serverskih podataka.</p>
 
 <h2>Deca</h2>
 <p>Aplikacija nije namenjena deci mlađoj od 13 godina i svesno ne prikuplja njihove podatke.</p>

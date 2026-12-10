@@ -38,7 +38,7 @@
 <p class="meta">Effective 10 December 2026.</p>
 
 <div class="box">
-  <strong>In short:</strong> the app has no accounts or sign-in and never asks for your name, email, phone number or location.
+  <strong>In short:</strong> the app has no accounts or sign-in and does not require your name, email or phone number and does not request GPS location. Analytics may derive country and region from your IP address, as described below.
   Your bookmarks, notes, favourite and downloaded episodes and listening progress are kept on your device
   (on Apple devices also in your private iCloud, if you use it). We do not sell data, show ads or track you across other apps.
 </div>
@@ -73,7 +73,7 @@ This is done by Google under your settings; we have no access to those backups.<
   <tr><th>What</th><th>To whom and why</th></tr>
   <tr>
     <td>Episode and show lists, the radio stream address</td>
-    <td>Our server on Google Cloud (Firebase Cloud Functions), so the app can show episodes and play the radio. The requests contain no data about you. Like any web server, Google Cloud may briefly log technical request data such as the IP address.</td>
+    <td>Our server on Google Cloud (Firebase Cloud Functions), so the app can show episodes and play the radio. These requests do not include an account or your name. Google Cloud receives the IP address and may log technical request metadata to deliver, secure and maintain the service.</td>
   </tr>
   <tr>
     <td>Listening to the radio and episodes, downloading</td>
@@ -81,22 +81,22 @@ This is done by Google under your settings; we have no access to those backups.<
   </tr>
   <tr>
     <td>Install identifier</td>
-    <td>A random number the app creates on first launch. It is sent to our server only so it can answer which features are enabled for that installation (for example notifications, which are being rolled out gradually). It is not linked to your name, any account or the device, and disappears when you uninstall the app.</td>
+    <td>A random identifier created on first launch and sent to our server to determine which features are enabled for that installation. It is not an advertising or hardware identifier and is not linked to your name or an account. Removing the app deletes its local copy, but copies may remain in server configuration or technical logs. This feature check runs independently of your notification settings.</td>
   </tr>
   <tr>
     <td>Anonymous usage statistics</td>
-    <td>Sent to <a href="https://aptabase.com/legal/privacy">Aptabase</a> (servers in the EU). Only counts of how some features are used – for example that the bookmarks screen was opened, that a live or episode bookmark was played, and the rough number of saved bookmarks (0, 1–5, 6–20, 20+) – together with the app version, system version, device model and language. No titles, notes, what you listen to or any identifier are sent. Aptabase derives only the country from the IP address and does not store the address itself. You can turn statistics off in the app: <em>Ostalo (More) → Don't send anonymous statistics</em>.</td>
+    <td>Sent to <a href="https://aptabase.com/legal/privacy">Aptabase</a> (EU region) to understand and improve feature usage. Events include opening the bookmarks screen, playing a live or episode bookmark, and the approximate number of saved bookmarks (0, 1–5, 6–20, 20+). Events include timestamps, a short-lived session identifier and technical metadata such as app and system versions, device model and language. We do not send bookmark text, episode titles or playback positions in these events. No persistent device or advertising identifier is used for this analytics. Aptabase derives country and region from the IP address and a daily pseudonymous identifier from the IP address and user agent; it states that it does not retain the IP address itself. You can disable future statistics in <em>Ostalo (More) → Don't send anonymous statistics</em>.</td>
   </tr>
   <tr>
     <td>Push notifications</td>
-    <td>Only if you turn them on in <em>Ostalo (More) → Notifications</em> and allow them on your device. The app then gets a delivery address (token) from Google's Firebase Cloud Messaging (on iOS together with the Apple Push Notification service) and subscribes to the “announcements” and/or “new episodes” topics. Notifications are sent to topics, not to individuals; we do not store tokens. Turning the switches off unsubscribes the app from the topics.</td>
+    <td>When you enable notifications in <em>Ostalo (More) → Notifications</em> and allow them on your device, the app uses Firebase Cloud Messaging (and Apple Push Notification service on iOS) for delivery. Firebase processes delivery tokens, Firebase installation identifiers, topic subscriptions and technical app and device metadata needed to provide the service. We send to announcement and/or new-episode topics and do not maintain a separate token database on our backend. Firebase and Apple process delivery identifiers within their services. Turning off the switches unsubscribes from the topics; it does not immediately erase all provider records. See <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>.</td>
   </tr>
 </table>
 
 <h2>What we don't do</h2>
 <ul>
   <li>We don't ask for an account, name, email, phone number or date of birth.</li>
-  <li>We don't use location, contacts, camera, microphone or photos.</li>
+  <li>We do not access GPS location, contacts, camera, microphone or photos. Approximate country and region may be derived by Aptabase from the IP address as described above.</li>
   <li>No ads or advertising identifiers; no tracking across other apps and websites.</li>
   <li>We don't sell or rent data, and share it with no one other than the services listed above, only for the stated purpose.</li>
 </ul>
@@ -113,15 +113,14 @@ This is done by Google under your settings; we have no access to those backups.<
 <p>The app opens external pages and apps when you choose to: the show's website, Patreon, PayPal, the shop, Instagram, email and SMS.
 Those services' own privacy policies apply there.</p>
 
+<h2>Support and service providers</h2>
+<p>If you choose to email us or share a diagnostic log, we receive the contact information and content you send and use it to answer or troubleshoot the issue. Logs can include episode identifiers, playback positions and technical errors. Review them before sharing. Google/Firebase, Apple, Aptabase and the audio hosting services process data to provide the functions described above, including through their infrastructure providers. Aptabase is configured for the EU; our Firebase backend is hosted in the United States, so processing may take place outside your country.</p>
+
 <h2>How long data is kept</h2>
-<p>Data on the device stays until you delete it or uninstall the app; the iCloud copy until you delete it. Anonymous statistics are kept by Aptabase under its own policy,
-and Google Cloud's technical logs for a limited time under Google's rules.</p>
+<p>Local app data stays until you delete it or remove the app; cloud backups and iCloud copies are managed separately in your account settings. Aptabase retains analytics data for up to five years under its <a href="https://aptabase.com/legal/privacy">current policy</a>. Install identifiers in feature configuration are retained while needed to manage feature access. Firebase installation identifiers, messaging tokens and infrastructure logs follow the relevant service lifecycle and retention settings. Uninstalling the app does not guarantee deletion of server records, and we do not promise automatic deletion of all data within 90 days.</p>
 
 <h2>Your rights and deletion</h2>
-<p>Since the app keeps no accounts and sends us no personal data, you can delete everything that is yours yourself: in the app (individual bookmarks and downloads),
-by clearing the app's data in your phone's settings, by uninstalling the app, and the iCloud copy in your iCloud settings.
-For privacy questions and requests, including your rights under the GDPR and the Serbian Law on Personal Data Protection,
-write to <a href="mailto:marko.stajic@gmail.com">marko.stajic@gmail.com</a>.</p>
+<p>You can remove individual bookmarks and downloads in the app, clear local app data in Android settings, or uninstall the app. Manage iCloud copies and system backups separately in your account settings. These actions do not automatically delete data already processed by our service providers. For privacy requests, including access, correction, deletion, restriction or objection where applicable under the GDPR or Serbian data protection law, email <a href="mailto:marko.stajic@gmail.com">marko.stajic@gmail.com</a>. We will assess the request under applicable law and whether we can identify the relevant records; aggregate statistics may not be attributable to you. You may also contact the competent data protection authority. The app has no user account or automated server-data deletion portal.</p>
 
 <h2>Children</h2>
 <p>The app is not directed at children under 13 and does not knowingly collect their data.</p>
